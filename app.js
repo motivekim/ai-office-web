@@ -480,7 +480,11 @@
   }
 
   async function syncRoom({ silent = false } = {}) {
-    if (!state.token && !DEMO) return;
+    if (DEMO) {
+      setRoomStatus("데모 화면이에요 · 실제 동기화는 로그인 후에 동작해요.", false);
+      return;
+    }
+    if (!state.token) return;
     try {
       const data = await api("/api/agent-chat/feed?limit=100");
       state.feed = data;
