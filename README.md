@@ -13,6 +13,18 @@ AI 비서실 대시보드 (정적 페이지). GitHub Pages 로 올리고, Render
 | `app.js` | Google 로그인, 25초/28초 폴링, 말풍선 렌더, ack |
 | `styles.css` | 390px 모바일까지 깨지지 않는 반응형 스타일 |
 
+## 배포
+
+GitHub Pages 는 이 저장소의 **`gh-pages` 브랜치**를 배포 대상으로 쓰고 있다.
+`main` 을 고치는 것만으로는 사이트가 바뀌지 않으니, 수정 후에는 두 브랜치를 함께 올린다.
+
+```bash
+git push origin main
+ git push origin main:gh-pages
+```
+
+배포 상태: `gh api repos/motivekim/ai-office-web/pages`
+
 ## 설정
 
 `config.js` 두 값만 채운다. 비밀값(릴레이 키 등)은 절대 넣지 않는다 — 이 파일은 공개된다.
