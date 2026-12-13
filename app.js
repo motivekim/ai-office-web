@@ -309,9 +309,8 @@
 
   function applyReply(node, item) {
     if (!item.reply || node.replySlot.childElementCount > 0) return false;
-    node.replySlot.appendChild(
-      agentBubble(node.answeredBy, item.reply, badgeLabel(item), clock(item.replied_at))
-    );
+    const who = node.answeredBy || (item.source === "pickle" ? "pickle" : "muse");
+    node.replySlot.appendChild(agentBubble(who, item.reply, badgeLabel(item), clock(item.replied_at)));
     if (node.badgeRow) {
       const header = parseMeetingHeader(item.message);
       if (header) {
@@ -350,7 +349,11 @@
       const slot = el("div", "reply-slot");
       wrap.appendChild(slot);
       $("#desk-thread").appendChild(wrap);
-      node = { wrap, replySlot: slot };
+      node = {
+        wrap,
+        replySlot: slot,
+        answeredBy: item.source === "pickle" ? "pickle" : "muse",
+      };
       state.deskNodes.set(item.id, node);
     }
     return node;
