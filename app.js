@@ -566,7 +566,9 @@
     state.hiddenIds.clear();
     state.lastCleared = null;
     $("#room-undo").disabled = true;
-    syncRoom({ silent: true });
+    renderRoomFeed(state.feed.items || []);
+    scrollRoomToBottom();
+    if (!DEMO) syncRoom({ silent: true });
     setRoomStatus("정리하기 전으로 되돌렸어요.", false);
   }
 
