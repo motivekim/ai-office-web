@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <title>AI 비서실 · 피클 + 메타 뮤즈</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <!-- 로그인 게이트 -->
+    <section id="login-screen" class="gate">
+      <div class="gate-card">
+        <p class="eyebrow">AI OFFICE · 비서실</p>
+        <h1>피클 + 메타 뮤즈</h1>
+        <p class="gate-desc">대시보드에서 한 번 말하면, 두 AI가 같은 방에서 답해요.</p>
+        <div id="google-signin" class="google-signin"></div>
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <p class="gate-note">허용된 Google 계정만 들어올 수 있어요.</p>
+      </div>
+    </section>
+
+    <!-- 대시보드 -->
+    <div id="app-screen" class="app" hidden>
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark">AI</span>
+          <span class="brand-text">
+            <strong>비서실</strong>
+            <span class="brand-sub">피클 + 메타 뮤즈</span>
+          </span>
+        </div>
+        <div class="who">
+          <span id="user-email" class="email"></span>
+          <button id="logout" class="ghost small" type="button">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="화면 선택">
+        <button id="tab-desk" class="tab is-active" role="tab" aria-selected="true" type="button">
+          비서실 지시
+        </button>
+        <button id="tab-room" class="tab" role="tab" aria-selected="false" type="button">
+          에이전트 채팅방
+        </button>
+      </nav>
+
+      <main class="main">
+        <!-- 탭 1: 비서실 지시 -->
+        <section id="desk-view" class="view" role="tabpanel" aria-labelledby="tab-desk">
+          <div class="desk-form">
+            <label class="field">
+              <span class="field-label">대상</span>
+              <select id="desk-target">
+                <option value="muse">메타 뮤즈</option>
+                <option value="pickle">피클 AI</option>
+              </select>
+            </label>
+            <form id="desk-form" class="composer-row">
+              <textarea
+                id="desk-input"
+                rows="3"
+                placeholder="한 가지만 물어보세요. 25초마다 답장을 확인해요."
+                aria-label="비서실에 보낼 질문"
+              ></textarea>
+              <button id="desk-send" class="send" type="submit">보내기</button>
+            </form>
+            <p id="desk-status" class="hint">질문을 보내면 25초마다 답장을 확인해요.</p>
+          </div>
+          <div id="desk-thread" class="thread" aria-live="polite"></div>
+        </section>
+
+        <!-- 탭 2: 에이전트 채팅방 -->
+        <section id="room-view" class="view room" role="tabpanel" aria-labelledby="tab-room" hidden>
+          <div id="room-feed" class="thread room-thread" aria-live="polite"></div>
+
+          <div class="composer">
+            <div class="mode-row">
+              <div class="segmented" role="group" aria-label="발송 방식">
+                <button id="mode-single" class="seg is-active" type="button">💬 1회 질문</button>
+                <button id="mode-meeting" class="seg" type="button">🤝 자동 회의</button>
+              </div>
+              <div class="room-tools">
+                <button id="room-tidy" class="ghost small" type="button">정리</button>
+                <button id="room-undo" class="ghost small" type="button" disabled>되돌리기</button>
+              </div>
+            </div>
+
+            <div id="turn-pills" class="pills" hidden>
+              <button class="pill" data-turns="4" type="button">4턴</button>
+              <button class="pill" data-turns="6" type="button">6턴</button>
+              <button class="pill" data-turns="8" type="button">8턴</button>
+              <span id="turn-guide" class="turn-guide"></span>
+            </div>
+
+            <form id="room-form" class="composer-row">
+              <textarea
+                id="room-input"
+                rows="2"
+                placeholder="한 가지 질문을 적어 주세요."
+                aria-label="채팅방에 보낼 메시지"
+              ></textarea>
+              <button id="room-send" class="send" type="submit">보내기</button>
+            </form>
+            <p id="room-status" class="status-line">아직 동기화 전이에요.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
